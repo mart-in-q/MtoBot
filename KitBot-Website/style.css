@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1a001f, #000);
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  overflow-x: hidden;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(30, 0, 40, 0.7);
+  box-shadow: 0 0 20px #8000ff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav h1 {
+  color: #b366ff;
+  text-shadow: 0 0 20px #8000ff;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 15px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.nav a.active, .nav a:hover {
+  color: #b366ff;
+  text-shadow: 0 0 10px #b366ff;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.hero h2 {
+  color: #b366ff;
+  text-shadow: 0 0 20px #8000ff;
+}
+
+.kits-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  padding: 50px;
+  justify-items: center;
+}
+
+.kit-card {
+  background: rgba(50, 0, 70, 0.6);
+  border: 2px solid #8000ff;
+  box-shadow: 0 0 30px #8000ff88;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  width: 250px;
+  transition: transform 0.4s, box-shadow 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.kit-card:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 50px #b366ff;
+}
+
+.kit-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 180deg, transparent, #8000ff, transparent 30%);
+  animation: rotate 4s linear infinite;
+  opacity: 0.3;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: rgba(30, 0, 40, 0.8);
+  color: #b366ff;
+  text-shadow: 0 0 10px #8000ff;
+}
+
+/* ===== Tab styles ===== */
+.tab-content {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.tab-content.active {
+  display: block;
+  opacity: 1;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
